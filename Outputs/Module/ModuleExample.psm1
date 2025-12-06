@@ -71,12 +71,6 @@ Class Logfile {
 
 }
 
-class Plop {
-    Plop() {
-        $this.path = "woop"
-    }
-}
-
 #endregion
 
 #region Functions
