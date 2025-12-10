@@ -5,7 +5,7 @@ Enum ProjectType {
     Script
 }
 
-Enum ItemFileType{
+Enum ItemFileType {
     Class
     PublicFunction
     PrivateFunction
@@ -27,13 +27,13 @@ Class Configuration {
         $this.Path = $FilePath
     }
     #endregion
-
+    
     #region Methods
-
+    
     [string] GetValue() {
         return "value"
     }
-
+    
     [void] SetValue() {
     }
 
@@ -64,13 +64,20 @@ Class Logfile {
         if (-not $this.Path.Exists) {
             throw "File $($this.Path.fullName) does not exists."
         }
-        return  (Get-Content -Path $this.Path.FullName)
+        return (Get-Content -Path $this.Path.FullName)
     }
 
     #endregion
 
 }
-
+class Plop {
+    Plop() {
+        $this.path = "woop"
+    }
+    [string]GetMessage() {
+        return "plop"
+    }
+}
 #endregion
 
 #region Functions
@@ -80,7 +87,7 @@ Function New-ConfigurationFile {
     Param(
         [System.IO.FileInfo]$Path
     )
-
+    
     $Config = [Configuration]::New($Path)
     return $Config
 }
